@@ -29,3 +29,24 @@ variable "tags" {
   description = "Tags to apply to resources"
   type        = map(string)
 }
+
+variable "db_host" {
+  description = "RDS endpoint"
+  type        = string
+}
+
+variable "db_name" {
+  description = "WordPress database name"
+  type        = string
+}
+
+variable "db_username" {
+  description = "RDS username"
+  type        = string
+}
+
+variable "db_password" {
+  description = "RDS password"
+  type        = string
+  sensitive   = true
+}

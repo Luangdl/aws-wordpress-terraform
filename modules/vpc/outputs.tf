@@ -16,10 +16,7 @@ output "private_subnet_ids" {
   ]
 }
 
-output "private_route_table_ids" {
-  description = "Private route table IDs"
-  value = [
-    aws_route_table.private_1a.id,
-    aws_route_table.private_1b.id
-  ]
+output "private_route_table_id" {
+  description = "Private route table ID"
+  value       = aws_route_table.private.id
 }

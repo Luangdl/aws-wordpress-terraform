@@ -34,6 +34,26 @@ tar -xzf latest.tar.gz
 
 cp -r wordpress/* /var/www/html/
 
+cat > /var/www/html/wp-config.php <<'PHP'
+<?php
+
+define('DB_NAME', ${jsonencode(var.db_name)});
+define('DB_USER', ${jsonencode(var.db_username)});
+define('DB_PASSWORD', ${jsonencode(var.db_password)});
+define('DB_HOST', ${jsonencode(var.db_host)});
+
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', '');
+
+$table_prefix = 'wp_';
+
+if (!defined('ABSPATH')) {
+    define('ABSPATH', __DIR__ . '/');
+}
+
+require_once ABSPATH . 'wp-settings.php';
+PHP
+
 chown -R apache:apache /var/www/html
 
 chmod -R 755 /var/www/html
